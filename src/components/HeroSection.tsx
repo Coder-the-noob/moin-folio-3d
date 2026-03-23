@@ -12,6 +12,29 @@ const textVariants = {
   }),
 };
 
+const codeLines = [
+  'const developer = {',
+  '  name: "Moin Matubbar",',
+  '  role: "Frontend Developer",',
+  '  skills: ["React", "Node.js"],',
+  '  passion: "Building UIs",',
+  '};',
+  '',
+  'function buildProject(idea) {',
+  '  const code = transform(idea);',
+  '  return deploy(code);',
+  '}',
+  '',
+  'export default developer;',
+  '',
+  '<div className="app">',
+  '  <Header />',
+  '  <Hero name={dev.name} />',
+  '  <Projects />',
+  '  <Footer />',
+  '</div>',
+];
+
 export default function HeroSection() {
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
@@ -19,6 +42,22 @@ export default function HeroSection() {
       <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-primary/5" />
       <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-primary/10 blur-[120px] animate-float-slow" />
       <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-primary/5 blur-[100px] animate-float" />
+
+      {/* Animated code background */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none select-none" aria-hidden="true">
+        {codeLines.map((line, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.5 + i * 0.12, duration: 0.5 }}
+            className="font-mono text-[10px] sm:text-xs text-primary/[0.06] dark:text-primary/[0.08] whitespace-nowrap leading-6"
+            style={{ paddingLeft: `${(i % 5) * 3 + 2}%`, paddingTop: i === 0 ? '8%' : 0 }}
+          >
+            {line || '\u00A0'}
+          </motion.div>
+        ))}
+      </div>
       
       <FloatingShapes />
 
@@ -131,7 +170,7 @@ export default function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Profile Image */}
+        {/* Coder Illustration with code backdrop */}
         <motion.div
           initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
@@ -139,11 +178,33 @@ export default function HeroSection() {
           className="flex-shrink-0"
         >
           <div className="relative group">
+            {/* Code snippet behind illustration */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.8, duration: 1 }}
+              className="absolute -inset-4 rounded-2xl glass-card overflow-hidden"
+            >
+              <div className="p-4 font-mono text-[10px] leading-5 text-primary/20 dark:text-primary/15 select-none">
+                {codeLines.slice(0, 12).map((line, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 1 + i * 0.1 }}
+                  >
+                    <span className="text-muted-foreground/20 mr-2">{String(i + 1).padStart(2, '0')}</span>
+                    {line || '\u00A0'}
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+
             {/* Glow */}
             <div className="absolute -inset-8 rounded-3xl bg-primary/10 blur-3xl animate-float-slow group-hover:bg-primary/20 transition-colors duration-500" />
             {/* Coder illustration */}
             <motion.div
-              className="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96"
+              className="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 z-10"
               animate={{ y: [0, -12, 0] }}
               transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
             >
@@ -160,7 +221,7 @@ export default function HeroSection() {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 1.2, type: "spring" }}
-              className="absolute -bottom-2 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-card border border-border text-xs font-medium text-foreground shadow-lg"
+              className="absolute -bottom-2 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-card border border-border text-xs font-medium text-foreground shadow-lg z-20"
             >
               <span className="inline-block w-2 h-2 rounded-full bg-primary mr-2 animate-pulse" />
               Open to Work
