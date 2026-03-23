@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, Github, Linkedin, Mail, ChevronRight, MessageCircle } from "lucide-react";
 import coderImg from "@/assets/coder-illustration.png";
@@ -35,7 +36,47 @@ const codeLines = [
   '</div>',
 ];
 
+const typingRoles = [
+  "Frontend Developer",
+  "MERN Stack Developer",
+  "React Enthusiast",
+  "Problem Solver",
+  "CSE Student",
+];
+
+function useTypingEffect(words: string[], typingSpeed = 80, deletingSpeed = 50, pauseTime = 1800) {
+  const [displayed, setDisplayed] = useState("");
+  const [wordIndex, setWordIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentWord = words[wordIndex];
+    let timeout: ReturnType<typeof setTimeout>;
+
+    if (!isDeleting && displayed === currentWord) {
+      timeout = setTimeout(() => setIsDeleting(true), pauseTime);
+    } else if (isDeleting && displayed === "") {
+      setIsDeleting(false);
+      setWordIndex((prev) => (prev + 1) % words.length);
+    } else {
+      timeout = setTimeout(() => {
+        setDisplayed(
+          isDeleting
+            ? currentWord.substring(0, displayed.length - 1)
+            : currentWord.substring(0, displayed.length + 1)
+        );
+      }, isDeleting ? deletingSpeed : typingSpeed);
+    }
+
+    return () => clearTimeout(timeout);
+  }, [displayed, isDeleting, wordIndex, words, typingSpeed, deletingSpeed, pauseTime]);
+
+  return displayed;
+}
+
 export default function HeroSection() {
+  const typedText = useTypingEffect(typingRoles);
+
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
       {/* Animated gradient bg */}
@@ -94,8 +135,22 @@ export default function HeroSection() {
             </span>
           </motion.h1>
 
+          {/* Typing animation subtitle */}
           <motion.div
             custom={2}
+            initial="hidden"
+            animate="visible"
+            variants={textVariants}
+            className="mb-4 h-8 flex items-center justify-center lg:justify-start"
+          >
+            <span className="font-mono text-lg sm:text-xl text-primary">
+              {typedText}
+            </span>
+            <span className="inline-block w-0.5 h-6 bg-primary ml-0.5 animate-pulse" />
+          </motion.div>
+
+          <motion.div
+            custom={2.5}
             initial="hidden"
             animate="visible"
             variants={textVariants}
