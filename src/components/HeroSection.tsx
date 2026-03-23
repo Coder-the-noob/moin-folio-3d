@@ -62,7 +62,7 @@ export default function HeroSection() {
             variants={textVariants}
             className="flex flex-wrap gap-2 justify-center lg:justify-start mb-4"
           >
-            {["Frontend Developer", "MERN Stack Learner", "CSE Student"].map((tag) => (
+            {["Frontend Developer", "MERN Stack Developer", "CSE Student"].map((tag) => (
               <span
                 key={tag}
                 className="px-3 py-1 rounded-full text-xs font-medium border border-primary/30 text-primary bg-primary/5"
