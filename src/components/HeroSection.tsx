@@ -116,6 +116,7 @@ export default function HeroSection() {
             {[
               { icon: Github, href: "#", label: "GitHub" },
               { icon: Linkedin, href: "#", label: "LinkedIn" },
+              { icon: MessageCircle, href: "#", label: "WhatsApp" },
               { icon: Mail, href: "#contact", label: "Email" },
             ].map(({ icon: Icon, href, label }) => (
               <a
