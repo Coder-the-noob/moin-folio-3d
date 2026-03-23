@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import CursorEffect from "@/components/CursorEffect";
+import SectionTransition from "@/components/SectionTransition";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
 import EducationSection from "@/components/EducationSection";
@@ -14,6 +15,7 @@ export default function Index() {
   return (
     <div className="min-h-screen bg-background">
       <CursorEffect />
+      <SectionTransition />
       <Navbar />
       <HeroSection />
       <AboutSection />
