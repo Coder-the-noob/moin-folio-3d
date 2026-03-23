@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import { ArrowDown, Github, Linkedin, Mail, ChevronRight } from "lucide-react";
-import profileImg from "@/assets/profile.jpg";
+import { ArrowDown, Github, Linkedin, Mail, ChevronRight, MessageCircle } from "lucide-react";
+import coderImg from "@/assets/coder-illustration.png";
 import FloatingShapes from "./FloatingShapes";
 
 const textVariants = {
@@ -62,7 +62,7 @@ export default function HeroSection() {
             variants={textVariants}
             className="flex flex-wrap gap-2 justify-center lg:justify-start mb-4"
           >
-            {["Frontend Developer", "MERN Stack Learner", "CSE Student"].map((tag) => (
+            {["Frontend Developer", "MERN Stack Developer", "CSE Student"].map((tag) => (
               <span
                 key={tag}
                 className="px-3 py-1 rounded-full text-xs font-medium border border-primary/30 text-primary bg-primary/5"
@@ -116,6 +116,7 @@ export default function HeroSection() {
             {[
               { icon: Github, href: "#", label: "GitHub" },
               { icon: Linkedin, href: "#", label: "LinkedIn" },
+              { icon: MessageCircle, href: "#", label: "WhatsApp" },
               { icon: Mail, href: "#contact", label: "Email" },
             ].map(({ icon: Icon, href, label }) => (
               <a
@@ -138,20 +139,22 @@ export default function HeroSection() {
           className="flex-shrink-0"
         >
           <div className="relative group">
-            {/* Rotating ring */}
-            <div className="absolute -inset-4 rounded-full border-2 border-dashed border-primary/20 animate-spin-slow" />
             {/* Glow */}
-            <div className="absolute -inset-6 rounded-full bg-primary/15 blur-2xl animate-float-slow group-hover:bg-primary/25 transition-colors duration-500" />
-            {/* Image */}
-            <div className="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full overflow-hidden border-4 border-primary/30 shadow-2xl group-hover:border-primary/50 transition-colors duration-500">
+            <div className="absolute -inset-8 rounded-3xl bg-primary/10 blur-3xl animate-float-slow group-hover:bg-primary/20 transition-colors duration-500" />
+            {/* Coder illustration */}
+            <motion.div
+              className="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96"
+              animate={{ y: [0, -12, 0] }}
+              transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+            >
               <img
-                src={profileImg}
-                alt="Md. Moin Matubbar - Frontend Developer"
-                width={512}
-                height={512}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                src={coderImg}
+                alt="Animated coder illustration"
+                width={768}
+                height={768}
+                className="w-full h-full object-contain drop-shadow-2xl group-hover:scale-105 transition-transform duration-700"
               />
-            </div>
+            </motion.div>
             {/* Status badge */}
             <motion.div
               initial={{ scale: 0 }}
