@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import SectionHeading from "./SectionHeading";
 import { Code, Lightbulb, Rocket, BookOpen } from "lucide-react";
-import aboutDevImg from "@/assets/about-developer.png";
+
+const aboutDevImg = "https://i.postimg.cc/zGMfZKWS/punk-web1.gif";
 
 const highlights = [
   { icon: Code, label: "Frontend Developer" },
