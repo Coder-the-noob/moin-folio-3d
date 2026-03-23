@@ -1,76 +1,167 @@
 import { motion } from "framer-motion";
-import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowDown, Github, Linkedin, Mail, ChevronRight } from "lucide-react";
 import profileImg from "@/assets/profile.jpg";
 import FloatingShapes from "./FloatingShapes";
+
+const textVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay: i * 0.15, duration: 0.6, ease: "easeOut" },
+  }),
+};
 
 export default function HeroSection() {
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
+      {/* Animated gradient bg */}
+      <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-primary/5" />
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-primary/10 blur-[120px] animate-float-slow" />
+      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-primary/5 blur-[100px] animate-float" />
+      
       <FloatingShapes />
+
       <div className="section-container relative z-10 flex flex-col-reverse lg:flex-row items-center gap-12 py-24 pt-32">
         {/* Text */}
-        <motion.div
-          initial={{ opacity: 0, x: -40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7 }}
-          className="flex-1 text-center lg:text-left"
-        >
-          <p className="text-primary font-mono text-sm mb-2">— Hello, I'm</p>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-4 leading-tight">
-            Md. Moin{" "}
-            <span className="gradient-text">Matubbar</span>
-          </h1>
-          <p className="text-lg text-muted-foreground mb-2 font-medium">
-            Frontend Developer | MERN Stack Learner | CSE Student
-          </p>
-          <p className="text-muted-foreground mb-8 max-w-lg mx-auto lg:mx-0">
-            A passionate Computer Science student turning design ideas into functional, user-friendly web applications. Continuously learning, building, and growing step by step.
-          </p>
+        <div className="flex-1 text-center lg:text-left">
+          <motion.p
+            custom={0}
+            initial="hidden"
+            animate="visible"
+            variants={textVariants}
+            className="text-primary font-mono text-sm mb-3 flex items-center gap-2 justify-center lg:justify-start"
+          >
+            <span className="inline-block w-8 h-px bg-primary" />
+            Hello, I'm
+          </motion.p>
 
-          <div className="flex flex-wrap gap-3 justify-center lg:justify-start mb-8">
-            <a href="#projects" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground font-medium hover-lift">
+          <motion.h1
+            custom={1}
+            initial="hidden"
+            animate="visible"
+            variants={textVariants}
+            className="text-4xl sm:text-5xl lg:text-7xl font-bold text-foreground mb-4 leading-tight"
+          >
+            Md. Moin{" "}
+            <span className="gradient-text relative">
+              Matubbar
+              <motion.span
+                className="absolute -bottom-2 left-0 h-1 bg-primary rounded-full"
+                initial={{ width: 0 }}
+                animate={{ width: "100%" }}
+                transition={{ delay: 1, duration: 0.8 }}
+              />
+            </span>
+          </motion.h1>
+
+          <motion.div
+            custom={2}
+            initial="hidden"
+            animate="visible"
+            variants={textVariants}
+            className="flex flex-wrap gap-2 justify-center lg:justify-start mb-4"
+          >
+            {["Frontend Developer", "MERN Stack Learner", "CSE Student"].map((tag) => (
+              <span
+                key={tag}
+                className="px-3 py-1 rounded-full text-xs font-medium border border-primary/30 text-primary bg-primary/5"
+              >
+                {tag}
+              </span>
+            ))}
+          </motion.div>
+
+          <motion.p
+            custom={3}
+            initial="hidden"
+            animate="visible"
+            variants={textVariants}
+            className="text-muted-foreground mb-8 max-w-lg mx-auto lg:mx-0 leading-relaxed"
+          >
+            A passionate Computer Science student turning design ideas into functional,
+            user-friendly web applications. Continuously learning, building, and growing
+            step by step.
+          </motion.p>
+
+          <motion.div
+            custom={4}
+            initial="hidden"
+            animate="visible"
+            variants={textVariants}
+            className="flex flex-wrap gap-3 justify-center lg:justify-start mb-8"
+          >
+            <a
+              href="#projects"
+              className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-medium hover-lift"
+            >
               View My Projects
+              <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </a>
-            <a href="#contact" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-border text-foreground hover:border-primary hover:text-primary transition-colors">
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-border text-foreground hover:border-primary hover:text-primary transition-colors backdrop-blur-sm"
+            >
               Contact Me
             </a>
-          </div>
+          </motion.div>
 
-          <div className="flex gap-4 justify-center lg:justify-start">
+          <motion.div
+            custom={5}
+            initial="hidden"
+            animate="visible"
+            variants={textVariants}
+            className="flex gap-3 justify-center lg:justify-start"
+          >
             {[
-              { icon: Github, href: "#" },
-              { icon: Linkedin, href: "#" },
-              { icon: Mail, href: "#contact" },
-            ].map(({ icon: Icon, href }, i) => (
+              { icon: Github, href: "#", label: "GitHub" },
+              { icon: Linkedin, href: "#", label: "LinkedIn" },
+              { icon: Mail, href: "#contact", label: "Email" },
+            ].map(({ icon: Icon, href, label }) => (
               <a
-                key={i}
+                key={label}
                 href={href}
-                className="p-2.5 rounded-lg bg-secondary text-muted-foreground hover:text-primary hover:bg-secondary/80 transition-colors"
+                aria-label={label}
+                className="p-3 rounded-xl bg-secondary/50 backdrop-blur-sm text-muted-foreground hover:text-primary hover:bg-primary/10 hover:scale-110 transition-all border border-border/50"
               >
                 <Icon size={18} />
               </a>
             ))}
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
         {/* Profile Image */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
+          initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
+          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+          transition={{ duration: 0.8, delay: 0.3, type: "spring" }}
           className="flex-shrink-0"
         >
-          <div className="relative">
-            <div className="absolute -inset-3 rounded-full bg-primary/20 blur-xl animate-float-slow" />
-            <div className="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full overflow-hidden border-4 border-primary/30 shadow-2xl">
+          <div className="relative group">
+            {/* Rotating ring */}
+            <div className="absolute -inset-4 rounded-full border-2 border-dashed border-primary/20 animate-spin-slow" />
+            {/* Glow */}
+            <div className="absolute -inset-6 rounded-full bg-primary/15 blur-2xl animate-float-slow group-hover:bg-primary/25 transition-colors duration-500" />
+            {/* Image */}
+            <div className="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full overflow-hidden border-4 border-primary/30 shadow-2xl group-hover:border-primary/50 transition-colors duration-500">
               <img
                 src={profileImg}
                 alt="Md. Moin Matubbar - Frontend Developer"
                 width={512}
                 height={512}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
             </div>
+            {/* Status badge */}
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ delay: 1.2, type: "spring" }}
+              className="absolute -bottom-2 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-card border border-border text-xs font-medium text-foreground shadow-lg"
+            >
+              <span className="inline-block w-2 h-2 rounded-full bg-primary mr-2 animate-pulse" />
+              Open to Work
+            </motion.div>
           </div>
         </motion.div>
       </div>
@@ -82,7 +173,7 @@ export default function HeroSection() {
         className="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted-foreground"
       >
         <div className="flex flex-col items-center gap-1 text-xs">
-          <span>scroll down</span>
+          <span className="font-mono">scroll down</span>
           <ArrowDown size={14} />
         </div>
       </motion.div>
