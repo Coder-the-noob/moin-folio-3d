@@ -13,6 +13,7 @@ import Footer from "@/components/Footer";
 export default function Index() {
   return (
     <div className="min-h-screen bg-background">
+      <CursorEffect />
       <Navbar />
       <HeroSection />
       <AboutSection />

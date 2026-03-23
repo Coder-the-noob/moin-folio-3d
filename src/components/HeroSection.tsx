@@ -159,7 +159,7 @@ export default function HeroSection() {
               transition={{ delay: 1.2, type: "spring" }}
               className="absolute -bottom-2 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-card border border-border text-xs font-medium text-foreground shadow-lg"
             >
-              <span className="inline-block w-2 h-2 rounded-full bg-green-500 mr-2 animate-pulse" />
+              <span className="inline-block w-2 h-2 rounded-full bg-primary mr-2 animate-pulse" />
               Open to Work
             </motion.div>
           </div>
