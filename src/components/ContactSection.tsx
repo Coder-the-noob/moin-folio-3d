@@ -1,17 +1,54 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import emailjs from "@emailjs/browser";
 import SectionHeading from "./SectionHeading";
-import { Mail, Github, Linkedin, MessageCircle, Send } from "lucide-react";
+import { Mail, Github, Linkedin, Send, Loader2 } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 const socials = [
-  { icon: Mail, label: "Email", href: "mailto:moin@example.com" },
-  { icon: Github, label: "GitHub", href: "#" },
-  { icon: Linkedin, label: "LinkedIn", href: "#" },
-  { icon: MessageCircle, label: "WhatsApp", href: "#" },
+  { icon: Mail, label: "Email", href: "mailto:moinmaubbar6@gmail.com" },
+  { icon: Github, label: "GitHub", href: "https://github.com/Coder-the-noob" },
+  { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/moin-matubbar" },
 ];
+
+// TODO: Replace these with your actual EmailJS credentials
+const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
+const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
+const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";
 
 export default function ContactSection() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [sending, setSending] = useState(false);
+  const { toast } = useToast();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+      toast({ title: "Please fill in all fields", variant: "destructive" });
+      return;
+    }
+
+    setSending(true);
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name: form.name,
+          from_email: form.email,
+          message: form.message,
+        },
+        EMAILJS_PUBLIC_KEY
+      );
+      toast({ title: "Message sent!", description: "I'll get back to you soon." });
+      setForm({ name: "", email: "", message: "" });
+    } catch {
+      toast({ title: "Failed to send message", description: "Please try again later.", variant: "destructive" });
+    } finally {
+      setSending(false);
+    }
+  };
 
   return (
     <section id="contact" className="py-20">
@@ -26,6 +63,8 @@ export default function ContactSection() {
               <motion.a
                 key={label}
                 href={href}
+                target="_blank"
+                rel="noopener noreferrer"
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
@@ -43,7 +82,7 @@ export default function ContactSection() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            onSubmit={(e) => e.preventDefault()}
+            onSubmit={handleSubmit}
             className="space-y-4"
           >
             <input
@@ -69,9 +108,14 @@ export default function ContactSection() {
             />
             <button
               type="submit"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground font-medium hover-lift"
+              disabled={sending}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground font-medium hover-lift disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Send Message <Send size={16} />
+              {sending ? (
+                <>Sending... <Loader2 size={16} className="animate-spin" /></>
+              ) : (
+                <>Send Message <Send size={16} /></>
+              )}
             </button>
           </motion.form>
         </div>

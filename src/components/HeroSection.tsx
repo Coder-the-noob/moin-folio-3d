@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, Github, Linkedin, Mail, ChevronRight, MessageCircle } from "lucide-react";
+import { ArrowDown, Github, Linkedin, Mail, ChevronRight } from "lucide-react";
 import coderImg from "@/assets/coder-illustration.png";
 import FloatingShapes from "./FloatingShapes";
 
@@ -208,10 +208,9 @@ export default function HeroSection() {
             className="flex gap-3 justify-center lg:justify-start"
           >
             {[
-              { icon: Github, href: "#", label: "GitHub" },
-              { icon: Linkedin, href: "#", label: "LinkedIn" },
-              { icon: MessageCircle, href: "#", label: "WhatsApp" },
-              { icon: Mail, href: "#contact", label: "Email" },
+              { icon: Github, href: "https://github.com/Coder-the-noob", label: "GitHub" },
+              { icon: Linkedin, href: "https://linkedin.com/in/moin-matubbar", label: "LinkedIn" },
+              { icon: Mail, href: "mailto:moinmaubbar6@gmail.com", label: "Email" },
             ].map(({ icon: Icon, href, label }) => (
               <a
                 key={label}
