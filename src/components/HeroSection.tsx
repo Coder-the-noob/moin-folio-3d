@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, Github, Linkedin, Mail, ChevronRight, MessageCircle } from "lucide-react";
+import { ArrowDown, Github, Linkedin, Mail, ChevronRight } from "lucide-react";
 import coderImg from "@/assets/coder-illustration.png";
 import FloatingShapes from "./FloatingShapes";
 
