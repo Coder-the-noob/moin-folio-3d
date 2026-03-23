@@ -1,10 +1,11 @@
 import { motion } from "framer-motion";
 import SectionHeading from "./SectionHeading";
 import { Code, Lightbulb, Rocket, BookOpen } from "lucide-react";
+import workspaceImg from "@/assets/developer-workspace.png";
 
 const highlights = [
   { icon: Code, label: "Frontend Developer" },
-  { icon: Rocket, label: "MERN Stack Learner" },
+  { icon: Rocket, label: "MERN Stack Developer" },
   { icon: Lightbulb, label: "Problem Solver" },
   { icon: BookOpen, label: "Continuous Learner" },
 ];
@@ -16,20 +17,29 @@ export default function AboutSection() {
         <SectionHeading title="About Me" subtitle="Get to know who I am and what drives me" />
 
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* 3D-ish visual */}
+          {/* Workspace illustration */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             className="relative flex justify-center"
           >
-            <div className="w-72 h-72 sm:w-80 sm:h-80 rounded-2xl bg-card border border-border p-6 flex items-center justify-center relative overflow-hidden">
-              <div className="absolute -top-6 -right-6 w-20 h-20 bg-primary/20 rounded-xl rotate-12 animate-float" />
-              <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-primary/10 rounded-lg rotate-45 animate-float-slow" />
-              <div className="text-center relative z-10">
-                <div className="text-6xl font-bold gradient-text mb-2">M</div>
-                <p className="text-muted-foreground text-sm font-mono">moin.dev</p>
-              </div>
+            <div className="relative group">
+              <div className="absolute -inset-6 rounded-3xl bg-primary/10 blur-3xl animate-float-slow group-hover:bg-primary/15 transition-colors duration-500" />
+              <motion.div
+                className="relative"
+                animate={{ y: [0, -8, 0] }}
+                transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
+              >
+                <img
+                  src={workspaceImg}
+                  alt="Developer workspace illustration"
+                  loading="lazy"
+                  width={768}
+                  height={768}
+                  className="w-72 h-72 sm:w-80 sm:h-80 object-contain drop-shadow-xl group-hover:scale-105 transition-transform duration-700"
+                />
+              </motion.div>
             </div>
           </motion.div>
 
