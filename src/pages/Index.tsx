@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar";
+import CursorEffect from "@/components/CursorEffect";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
 import EducationSection from "@/components/EducationSection";
