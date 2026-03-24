@@ -13,7 +13,7 @@ const socials = [
 
 // TODO: Replace these with your actual EmailJS credentials
 const EMAILJS_SERVICE_ID = "service_o9wq4tk";
-const EMAILJS_TEMPLATE_ID = "template_4fxc4ph";
+const EMAILJS_TEMPLATE_ID = "template_bs0vjz5";
 const EMAILJS_PUBLIC_KEY = "blWqnixdsLc7u8SKv";
 
 export default function ContactSection() {
