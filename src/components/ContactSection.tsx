@@ -12,9 +12,9 @@ const socials = [
 ];
 
 // TODO: Replace these with your actual EmailJS credentials
-const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
-const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
-const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";
+const EMAILJS_SERVICE_ID = "service_o9wq4tk";
+const EMAILJS_TEMPLATE_ID = "template_4fxc4ph";
+const EMAILJS_PUBLIC_KEY = "blWqnixdsLc7u8SKv";
 
 export default function ContactSection() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
