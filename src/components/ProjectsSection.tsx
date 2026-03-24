@@ -1,19 +1,25 @@
 import { motion } from "framer-motion";
 import SectionHeading from "./SectionHeading";
 import { ExternalLink, Github } from "lucide-react";
+import pawmartImg from "@/assets/pawmart.png";
+import bloodDonationImg from "@/assets/blood-donation.png";
 
 const projects = [
   {
     title: "Pawmart",
     desc: "A pet shop web application featuring pet adoption, pet services, and a user-friendly platform for all pet-related needs.",
     tech: ["React", "Tailwind CSS", "Firebase"],
-    color: "from-primary/20 to-primary/5",
+    image: pawmartImg,
+    live: "https://leafy-meerkat-e3931e.netlify.app/",
+    github: "https://github.com/Coder-the-noob/pawMart",
   },
   {
     title: "Blood Donation",
     desc: "A blood donation platform that helps users donate blood and find donors, focusing on social impact and accessibility.",
     tech: ["React", "Node.js", "MongoDB"],
-    color: "from-red-500/20 to-red-500/5",
+    image: bloodDonationImg,
+    live: "https://singular-faloodeh-e8cd62.netlify.app/",
+    github: "https://github.com/Coder-the-noob/scic11client",
   },
 ];
 
@@ -33,10 +39,14 @@ export default function ProjectsSection() {
               transition={{ delay: i * 0.15 }}
               className="glass-card rounded-xl overflow-hidden hover-lift group"
             >
-              {/* Gradient banner */}
-              <div className={`h-40 bg-gradient-to-br ${project.color} flex items-center justify-center relative`}>
-                <div className="absolute inset-0 bg-card/30" />
-                <span className="relative text-3xl font-bold text-foreground/80">{project.title}</span>
+              {/* Project screenshot */}
+              <div className="h-48 overflow-hidden relative">
+                <img
+                  src={project.image}
+                  alt={`${project.title} screenshot`}
+                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-card/80 to-transparent" />
               </div>
 
               <div className="p-6">
@@ -52,10 +62,10 @@ export default function ProjectsSection() {
                 </div>
 
                 <div className="flex gap-3">
-                  <a href="#" className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline">
+                  <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline">
                     <ExternalLink size={14} /> Live Demo
                   </a>
-                  <a href="#" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
                     <Github size={14} /> GitHub
                   </a>
                 </div>
