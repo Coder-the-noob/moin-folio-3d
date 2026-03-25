@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import SectionHeading from "./SectionHeading";
-import { Mail, Github, Linkedin, Send, Loader2 } from "lucide-react";
+import { Mail, Github, Linkedin, Send, Loader2, Phone } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const socials = [
