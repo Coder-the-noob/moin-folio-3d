@@ -56,9 +56,9 @@ export default function ContactSection() {
       <div className="section-container">
         <SectionHeading title="Get In Touch" subtitle="Let's work together — feel free to reach out" />
 
-        <div className="grid md:grid-cols-2 gap-10 max-w-4xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-10 max-w-4xl mx-auto items-start">
           {/* Social links */}
-          <div className="space-y-5">
+          <div className="space-y-4">
             <h3 className="text-lg font-bold text-foreground mb-4">Connect With Me</h3>
             {contactInfo.map(({ icon: Icon, label, value, href }, i) => (
               <motion.a
