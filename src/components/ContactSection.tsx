@@ -5,10 +5,11 @@ import SectionHeading from "./SectionHeading";
 import { Mail, Github, Linkedin, Send, Loader2, Phone } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
-const socials = [
-  { icon: Mail, label: "Email", href: "mailto:moinmaubbar6@gmail.com" },
-  { icon: Github, label: "GitHub", href: "https://github.com/Coder-the-noob" },
-  { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/moin-matubbar" },
+const contactInfo = [
+  { icon: Mail, label: "Email", value: "moinmaubbar6@gmail.com", href: "mailto:moinmaubbar6@gmail.com" },
+  { icon: Phone, label: "Phone", value: "+880 1406681139", href: "tel:+8801406681139" },
+  { icon: Github, label: "GitHub", value: "Coder-the-noob", href: "https://github.com/Coder-the-noob" },
+  { icon: Linkedin, label: "LinkedIn", value: "moin-matubbar", href: "https://linkedin.com/in/moin-matubbar" },
 ];
 
 // TODO: Replace these with your actual EmailJS credentials
