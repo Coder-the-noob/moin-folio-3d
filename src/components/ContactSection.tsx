@@ -2,13 +2,14 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import SectionHeading from "./SectionHeading";
-import { Mail, Github, Linkedin, Send, Loader2 } from "lucide-react";
+import { Mail, Github, Linkedin, Send, Loader2, Phone } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
-const socials = [
-  { icon: Mail, label: "Email", href: "mailto:moinmaubbar6@gmail.com" },
-  { icon: Github, label: "GitHub", href: "https://github.com/Coder-the-noob" },
-  { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/moin-matubbar" },
+const contactInfo = [
+  { icon: Mail, label: "Email", value: "moinmaubbar6@gmail.com", href: "mailto:moinmaubbar6@gmail.com" },
+  { icon: Phone, label: "Phone", value: "+880 1406681139", href: "tel:+8801406681139" },
+  { icon: Github, label: "GitHub", value: "Coder-the-noob", href: "https://github.com/Coder-the-noob" },
+  { icon: Linkedin, label: "LinkedIn", value: "moin-matubbar", href: "https://linkedin.com/in/moin-matubbar" },
 ];
 
 // TODO: Replace these with your actual EmailJS credentials
@@ -57,22 +58,27 @@ export default function ContactSection() {
 
         <div className="grid md:grid-cols-2 gap-10 max-w-4xl mx-auto">
           {/* Social links */}
-          <div className="space-y-4">
+          <div className="space-y-5">
             <h3 className="text-lg font-bold text-foreground mb-4">Connect With Me</h3>
-            {socials.map(({ icon: Icon, label, href }, i) => (
+            {contactInfo.map(({ icon: Icon, label, value, href }, i) => (
               <motion.a
                 key={label}
                 href={href}
-                target="_blank"
+                target={label === "Email" || label === "Phone" ? "_self" : "_blank"}
                 rel="noopener noreferrer"
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="flex items-center gap-3 p-3 rounded-lg bg-secondary/50 border border-border hover:border-primary hover:text-primary transition-colors group"
+                className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50 border border-border hover:border-primary hover:bg-secondary/80 transition-all group"
               >
-                <Icon size={18} className="text-primary" />
-                <span className="text-foreground group-hover:text-primary transition-colors">{label}</span>
+                <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                  <Icon size={20} />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-xs text-muted-foreground">{label}</span>
+                  <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">{value}</span>
+                </div>
               </motion.a>
             ))}
           </div>
