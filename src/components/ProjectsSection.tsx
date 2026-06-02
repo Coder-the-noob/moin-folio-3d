@@ -57,13 +57,12 @@ export default function ProjectsSection() {
           className="glass-card rounded-2xl overflow-hidden hover-lift max-w-5xl mx-auto mb-12 grid md:grid-cols-2"
         >
           {/* Image */}
-          <div className="relative h-64 md:h-full overflow-hidden group">
+          <div className="relative md:h-full overflow-hidden group bg-white flex items-center justify-center p-4">
             <img
               src={featuredProject.image}
               alt={`${featuredProject.title} preview`}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              className="w-full h-auto max-h-72 md:max-h-none object-contain rounded-lg transition-transform duration-500 group-hover:scale-[1.03]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-card/60 to-transparent md:bg-gradient-to-r" />
           </div>
 
           {/* Content */}
