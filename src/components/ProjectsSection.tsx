@@ -3,7 +3,6 @@ import SectionHeading from "./SectionHeading";
 import { ExternalLink, Github, Star, Lock } from "lucide-react";
 import pawmartImg from "@/assets/pawmart.png";
 import bloodDonationImg from "@/assets/blood-donation.png";
-import ifrsImg from "@/assets/ifrs-applications.jpg.asset.json";
 
 const featuredProject = {
   title: "IFRS Applications Platform",
@@ -19,7 +18,7 @@ const featuredProject = {
   ],
   role: "Full-stack Developer (Team of 2)",
   tech: ["PHP", "MySQL", "WordPress", "HTML", "CSS", "JavaScript"],
-  image: ifrsImg.url,
+  image: "/assets/ifrs-applications.jpg",
   live: "https://ifrsapplications.com/",
 };
 
